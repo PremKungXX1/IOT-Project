@@ -54,7 +54,7 @@ void reconnectMQTT()
   while (!mqttClient.connected())
   {
     Serial.println(mqttinfo);
-    sprintf(clientId, "ESP32Client-%04X", random(0xffff));
+    sprintf(clientId, "ESP32Pub-%04X", random(0xffff));
     if (mqttClient.connect(clientId))
     {
       Serial.println("---> MQTT Broker connected...");

@@ -104,11 +104,18 @@ void loop()
     }
 
     publishMessage = String(temperature);
-    mqttClient.publish(topic_pub_temp, publishMessage.c_str());
-    Serial.println("Sent temp: " + publishMessage);
+    bool tempSent = mqttClient.publish(topic_pub_temp, publishMessage.c_str());
 
     publishMessage = String(humidity);
-    mqttClient.publish(topic_pub_humid, publishMessage.c_str());
-    Serial.println("Sent humid: " + publishMessage);
+    bool humidSent = mqttClient.publish(topic_pub_humid, publishMessage.c_str());
+
+    if (tempSent && humidSent)
+    {
+      Serial.println("Publish Message Success!");
+    }
+    else
+    {
+      Serial.println("Publish Message Failed!");
+    }
   }
 }
